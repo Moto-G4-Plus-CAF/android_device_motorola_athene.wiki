@@ -27,6 +27,7 @@ repo sync -j2 -c -v --force-sync --no-clone-bundle --no-tags
 git clone https://github.com/Moto-G4-Plus-CAF/android_device_motorola_athene device/motorola/athene
 git clone https://github.com/Moto-G4-Plus-CAF/android_kernel_motorola_athene kernel/motorola/msm8952
 git clone https://github.com/Moto-G4-Plus-CAF/android_vendor_motorola_athene vendor/motorola/athene
+git clone https://github.com/Moto-G4-Plus-CAF/android_vendor_motorola_msm8952-common vendor/motorola/msm8952-common
 ```
 
 ### Finally build
