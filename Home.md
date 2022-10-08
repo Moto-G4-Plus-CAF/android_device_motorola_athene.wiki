@@ -14,7 +14,9 @@ curl https://storage.googleapis.com/git-repo-downloads/repo > ~/.bin/repo
 chmod a+rx ~/.bin/repo
 ```
 
-### Syncing sources - Arrow OS 10.0
+## Arrow OS 10.0
+
+### Syncing sources
 ```
 mkdir arrow
 cd arrow
@@ -24,16 +26,42 @@ repo sync -j2 -c -v --force-sync --no-clone-bundle --no-tags
 
 ### Getting _athene_ sources
 ```
-git clone https://github.com/Moto-G4-Plus-CAF/android_device_motorola_athene device/motorola/athene
+git clone https://github.com/Moto-G4-Plus-CAF/android_device_motorola_athene -b arrow device/motorola/athene
+git clone https://github.com/Moto-G4-Plus-CAF/android_vendor_motorola_athene -b arrow vendor/motorola/athene
 git clone https://github.com/Moto-G4-Plus-CAF/android_kernel_motorola_athene kernel/motorola/msm8952
-git clone https://github.com/Moto-G4-Plus-CAF/android_vendor_motorola_athene vendor/motorola/athene
 ```
 
 ### Finally build
 ```
 . build/envsetup.sh
 lunch arrow_athene-userdebug
-mka bacon -j6
+mka bacon -j$(nproc --all)
+```
+
+The output zip file will be in __out/target/product/athene__
+
+## LineageOS 17.1
+
+### Syncing sources
+```
+mkdir arrow
+cd arrow
+repo init --depth=1 --groups=all,-darwin -u https://github.com/LineageOS/android.git -b lineage-17.1
+repo sync -j2 -c -v --force-sync --no-clone-bundle --no-tags
+```
+
+### Getting _athene_ sources
+```
+git clone https://github.com/Moto-G4-Plus-CAF/android_device_motorola_athene -b lineage-17.1 device/motorola/athene
+git clone https://github.com/Moto-G4-Plus-CAF/android_vendor_motorola_athene -b lineage-17.1 vendor/motorola/athene
+git clone https://github.com/Moto-G4-Plus-CAF/android_kernel_motorola_athene kernel/motorola/msm8952
+```
+
+### Finally build
+```
+. build/envsetup.sh
+lunch lineage_athene-userdebug
+mka bacon -j$(nproc --all)
 ```
 
 The output zip file will be in __out/target/product/athene__
